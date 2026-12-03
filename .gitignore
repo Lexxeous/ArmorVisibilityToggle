@@ -1,0 +1,69 @@
+# CMake, dependency checkouts and build/package output
+/build*/
+/cmake-build-*/
+/dist/
+/artifacts/
+/out/
+/bin/
+/obj/
+/.deps/
+/vcpkg_installed/
+CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+CTestTestfile.cmake
+Testing/
+compile_commands.json
+
+# Generated native binaries and compiler/debug output
+*.dll
+*.exe
+*.lib
+*.exp
+*.obj
+*.o
+*.a
+*.so
+*.dylib
+*.pdb
+*.ilk
+*.pch
+*.idb
+*.ipch
+*.tlog
+*.log
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+
+# Release archives
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Local IDE / OS state
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.tmp
+*.bak
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Keep required distributable assets in data/ (ESP, SEQ, PEX, JSON, INI,
+# translations) and their generators/source scripts under version control.

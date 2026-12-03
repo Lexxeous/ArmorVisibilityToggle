@@ -1,0 +1,133 @@
+{
+  "modName": "ArmorVisibilityToggle",
+  "displayName": "Armor Visibility Toggle",
+  "cursorFillMode": "topToBottom",
+  "content": [
+    {
+      "type": "header",
+      "text": "Armor Visibility Toggle 0.7.0"
+    },
+    {
+      "type": "text",
+      "text": "Select Categories to choose what F10 hides",
+      "help": "Category settings apply after closing the pause menu. All real equipment and bonuses remain active."
+    }
+  ],
+  "pages": [
+    {
+      "pageDisplayName": "$AVT_Page_Categories",
+      "content": [
+        {
+          "type": "header",
+          "text": "Categories hidden by the global toggle",
+          "position": 0
+        },
+        {
+          "type": "text",
+          "text": "Checked = hide while toggle is active",
+          "help": "F10 activates or restores the selected categories for all loaded actors. Settings take effect after closing the pause menu. Equipment and bonuses stay intact.",
+          "position": 2
+        },
+        {
+          "id": "bArmour:General",
+          "type": "toggle",
+          "text": "Armour",
+          "help": "Worn clothing, helmets, gloves, boots and protective armour pieces, including TAWOBA shoulder pieces. Keeps the real items equipped and their bonuses active.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 4
+        },
+        {
+          "id": "bAccessories:General",
+          "type": "toggle",
+          "text": "Accessories",
+          "help": "Jewellery and decorative worn accessories such as necklaces, rings, earrings, circlets and bracelets. Built-in parts of another mesh cannot be hidden separately.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 6
+        },
+        {
+          "id": "bTools:General",
+          "type": "toggle",
+          "text": "Tools",
+          "help": "Displayed pickaxes, woodcutting axes, fishing rods, torches and lanterns. A genuinely equipped weapon or held torch stays visible. Empty holders belong to Belt items.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 8
+        },
+        {
+          "id": "bStowedWeapons:General",
+          "type": "toggle",
+          "text": "Stowed weapons and shields",
+          "help": "Inventory weapon, ammunition and shield displays attached by IED. Does not hide the actual equipped weapon model, whether drawn or sheathed, or a genuinely equipped shield.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 10
+        },
+        {
+          "id": "bBeltItems:General",
+          "type": "toggle",
+          "text": "Belt items and holders",
+          "help": "Displayed potions, coin bags, pouches, claws, flasks, waterskins, bandoliers, holsters and empty tool/torch/weapon holders. Unknown IED miscellaneous displays also use this category.",
+          "valueOptions": {
+            "sourceType": "ModSettingBool"
+          },
+          "position": 12
+        }
+      ]
+    },
+    {
+      "pageDisplayName": "$AVT_Page_Controls",
+      "content": [
+        {
+          "type": "header",
+          "text": "Controls"
+        },
+        {
+          "id": "iToggleKey:General",
+          "type": "keymap",
+          "text": "Global toggle key",
+          "help": "Keyboard key only. Default F10. Close the pause menu to apply a new binding. This mod leaves your actual equipped weapons visible.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt"
+          }
+        },
+        {
+          "id": "iDisplayIntervalMS:General",
+          "type": "slider",
+          "text": "Display refresh interval (ms)",
+          "help": "Checks third-party displays and late head geometry only while hidden. Default 500 ms. A higher value reduces checking frequency but delays hiding newly attached display objects.",
+          "valueOptions": {
+            "sourceType": "ModSettingInt",
+            "min": 100,
+            "max": 2000,
+            "step": 100
+          }
+        },
+        {
+          "type": "header",
+          "text": "Compatibility"
+        },
+        {
+          "type": "text",
+          "text": "Worn gear + IED display support",
+          "help": "Supports normal equipped armour and IED OBJECT ARMOR/WEAPON/SHIELD/LIGHT/MISC/AMMO attachment nodes. Other display providers need their own adapters. No skeleton bones or arbitrary weapon nodes are hidden."
+        },
+        {
+          "type": "text",
+          "text": "Miraak / full-face helmet repair",
+          "help": "Restores the FaceGen head and head partitions hidden by a visually suppressed helmet. Actors carrying dismemberment data are excluded from head repair to preserve gore."
+        },
+        {
+          "type": "text",
+          "text": "Version 0.7.0",
+          "help": "All actors share the category selection. Settings persist in MCM/Settings/ArmorVisibilityToggle.ini. The global hidden/visible state remains saved per savegame."
+        }
+      ]
+    }
+  ]
+}
